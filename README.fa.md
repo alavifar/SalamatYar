@@ -16,14 +16,14 @@
 
 | سیستم‌عامل | نسخه | دانلود |
 | --- | --- | --- |
-| ویندوز ۱۰ و ۱۱ | ۱٫۴، پایدار، بدون نصب | **[SalamatYar.zip](https://github.com/alavifar/SalamatYar/releases/latest/download/SalamatYar.zip)** |
-| مک (اینتل و اپل سیلیکون) | ۲٫۰ آزمایشی | [SalamatYar_2.0.1_universal.dmg](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.1/SalamatYar_2.0.1_universal.dmg) |
-| لینوکس (دبیان و اوبونتو) | ۲٫۰ آزمایشی | [SalamatYar_2.0.1_amd64.deb](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.1/SalamatYar_2.0.1_amd64.deb) |
-| لینوکس (بقیه‌ی توزیع‌ها) | ۲٫۰ آزمایشی | [SalamatYar_2.0.1_amd64.AppImage](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.1/SalamatYar_2.0.1_amd64.AppImage) |
-| ویندوز، با فایل نصب | ۲٫۰ آزمایشی | [SalamatYar_2.0.1_x64-setup.exe](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.1/SalamatYar_2.0.1_x64-setup.exe) |
-| ویندوز، بدون نصب | ۲٫۰ آزمایشی | [SalamatYar_2.0.1_x64-portable.exe](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.1/SalamatYar_2.0.1_x64-portable.exe) |
+| ویندوز ۱۰ و ۱۱ | ۱٫۵، پایدار، بدون نصب | **[SalamatYar.zip](https://github.com/alavifar/SalamatYar/releases/latest/download/SalamatYar.zip)** |
+| مک (اینتل و اپل سیلیکون) | ۲٫۰ آزمایشی | [SalamatYar_2.0.2_universal.dmg](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.2/SalamatYar_2.0.2_universal.dmg) |
+| لینوکس (دبیان و اوبونتو) | ۲٫۰ آزمایشی | [SalamatYar_2.0.2_amd64.deb](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.2/SalamatYar_2.0.2_amd64.deb) |
+| لینوکس (بقیه‌ی توزیع‌ها) | ۲٫۰ آزمایشی | [SalamatYar_2.0.2_amd64.AppImage](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.2/SalamatYar_2.0.2_amd64.AppImage) |
+| ویندوز، با فایل نصب | ۲٫۰ آزمایشی | [SalamatYar_2.0.2_x64-setup.exe](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.2/SalamatYar_2.0.2_x64-setup.exe) |
+| ویندوز، بدون نصب | ۲٫۰ آزمایشی | [SalamatYar_2.0.2_x64-portable.exe](https://github.com/alavifar/SalamatYar/releases/download/app-v2.0.2/SalamatYar_2.0.2_x64-portable.exe) |
 
-نسخه‌ی ۲٫۰ نسخه‌ی چندسکویی برنامه است که با Tauri ساخته شده و همان امکانات نسخه‌ی ۱٫۴ را دارد. نسخه‌ی مک و لینوکس هنوز روی دستگاه واقعی آزموده نشده است؛ اگر ایرادی دیدید [گزارش بدهید](https://github.com/alavifar/SalamatYar/issues). برنامه امضای دیجیتال ندارد: روی مک بار اول از Privacy & Security گزینه‌ی **Open Anyway** را بزنید.
+نسخه‌ی ۲٫۰ نسخه‌ی چندسکویی برنامه است که با Tauri ساخته شده و همان امکانات نسخه‌ی ۱٫۵ را دارد. نسخه‌ی مک و لینوکس هنوز روی دستگاه واقعی آزموده نشده است؛ اگر ایرادی دیدید [گزارش بدهید](https://github.com/alavifar/SalamatYar/issues). برنامه امضای دیجیتال ندارد: روی مک بار اول از Privacy & Security گزینه‌ی **Open Anyway** را بزنید.
 
 ![داشبورد](docs/dashboard-fa.png)
 
@@ -38,7 +38,7 @@
 - آمار روزانه، تشخیص غیبت از پشت سیستم و راهنمای ارگونومی با ذکر منبع.
 - پوسته‌ی تاریک، روشن یا خودکار. همه‌ی عددها قابل تغییر است و هر تنظیم همان لحظه پیش‌نمایش دارد.
 
-## اجرا روی ویندوز (نسخه‌ی ۱٫۴)
+## اجرا روی ویندوز (نسخه‌ی ۱٫۵)
 
 1. [فایل SalamatYar.zip](https://github.com/alavifar/SalamatYar/releases/latest/download/SalamatYar.zip) را دانلود کنید و کل پوشه را از حالت فشرده خارج کنید.
 2. روی `SalamatYar.exe` دوبار کلیک کنید.
