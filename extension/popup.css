@@ -1,0 +1,10 @@
+html { color-scheme: light dark; font: 15px system-ui, sans-serif; }
+body { width: 290px; margin: 0; padding: 18px; }
+header, footer { display: flex; align-items: center; gap: 10px; }
+header img { width: 34px; height: 34px; }
+h1 { font-size: 20px; }
+label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; }
+label:has([type=checkbox]) { justify-content: start; }
+input[type=number] { width: 55px; }
+button { color: white; background: #126d65; border: 0; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+#status { margin-bottom: 0; min-height: 20px; }

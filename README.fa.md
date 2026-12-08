@@ -1,5 +1,13 @@
 # سلامت‌یار
 
+### افزونهٔ مرورگر
+
+سلامت‌یار روی کروم و فایرفاکس، از جمله در لینوکس، هنگام باز بودن مرورگر استراحت چشم، تحرک و آب را یادآوری می‌کند. بستهٔ مرورگر خود را بگیرید و از [راهنمای نصب](extension/README.md) استفاده کنید. نصب فایرفاکس از این بسته موقت است.
+
+- [دانلود برای کروم](https://github.com/alavifar/SalamatYar/releases/download/v1.5/SalamatYar-extension-chrome-1.0.0.zip)
+- [دانلود برای فایرفاکس](https://github.com/alavifar/SalamatYar/releases/download/v1.5/SalamatYar-extension-firefox-1.0.0.zip)
+
+
 یادآور رایگان سلامت هنگام کار با کامپیوتر، برای ویندوز، مک و لینوکس.
 
 **زبان‌ها:** فارسی · English · العربية · Русский · 中文 · Svenska — [English README](README.md)

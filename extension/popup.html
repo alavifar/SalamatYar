@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SalamatYar</title><link rel="stylesheet" href="popup.css"><script src="popup.js" defer></script></head>
+<body><header><img src="icon.png" alt=""><h1>SalamatYar</h1></header>
+<form><label><input name="enabled" type="checkbox"> <span data-text="enabled"></span></label>
+<label><input name="sound" type="checkbox"> <span data-text="sound"></span></label>
+<label><span data-text="eye"></span><input name="eye" type="number" min="1" max="240" required></label>
+<label><span data-text="move"></span><input name="move" type="number" min="1" max="240" required></label>
+<label><span data-text="water"></span><input name="water" type="number" min="1" max="240" required></label>
+<label><span data-text="language"></span><select name="lang"><option value="en">English</option><option value="fa">فارسی</option></select></label>
+<footer><button data-text="save" type="submit"></button><button id="preview" data-text="preview" type="button"></button></footer>
+<p id="status" role="status"></p></form></body></html>

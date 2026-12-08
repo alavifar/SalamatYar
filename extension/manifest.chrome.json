@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SalamatYar",
+  "version": "1.0.0",
+  "description": "Eye break, movement and water reminders while the browser is running.",
+  "permissions": [
+    "alarms",
+    "notifications",
+    "storage",
+    "offscreen"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,5 +1,13 @@
 # SalamatYar — free break reminder for Windows, macOS and Linux
 
+### Browser extension
+
+SalamatYar also runs in Chrome and Firefox, including on Linux. It sends eye, movement and water reminders while the browser is running. Download the ZIP for your browser and follow the [installation guide](extension/README.md).
+
+- [Chrome ZIP](https://github.com/alavifar/SalamatYar/releases/download/v1.5/SalamatYar-extension-chrome-1.0.0.zip)
+- [Firefox ZIP](https://github.com/alavifar/SalamatYar/releases/download/v1.5/SalamatYar-extension-firefox-1.0.0.zip)
+
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-0d9488)](LICENSE)
 ![Platform: Windows, macOS, Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2563eb)
 ![Languages: 6](https://img.shields.io/badge/languages-fa%20%7C%20en%20%7C%20ar%20%7C%20ru%20%7C%20zh%20%7C%20sv-7c3aed)

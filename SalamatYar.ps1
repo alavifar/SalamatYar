@@ -357,7 +357,7 @@ function Set-Arc($path, $frac, $c, $r) {
 $COL = @{ eye = '#2DD4BF'; move = '#FBBF24'; water = '#60A5FA' }
 
 # ---------- شناسنامه و نشان برنامه ----------
-$AppVersion = '1.4'
+$AppVersion = '1.5'
 $AuthorName = (T 'authorName')
 $AuthorLink = 'https://t.me/ShrAlavifar'
 $Signature = "$(T 'sigPrefix') $AuthorName — Telegram: $([char]0x200E)@ShrAlavifar"
@@ -936,12 +936,12 @@ $Au = @{ Current = $null; Fading = $null; TestLeft = 0.0 }
 function Vol { if ($SelfTest) { 0.0 } else { [double]$Cfg.Volume / 100.0 } }
 function Play-Fx($name) {
     if (-not $Cfg.Sound) { return }
-    $p = $Players[$name]; $p.Stop(); $p.Position = [TimeSpan]::Zero; $p.Volume = (Vol); $p.Play()
+    $p = $Players[$name]; $p.Close(); $p.Open([Uri]$Snd[$name]); $p.Volume = (Vol); $p.Play()
 }
 function Start-Music($name) {
     if (-not $Cfg.Music) { return }
     if ($Au.Fading) { $Au.Fading.Stop(); $Au.Fading = $null }
-    $p = $Players[$name]; $p.Stop(); $p.Position = [TimeSpan]::Zero; $p.Volume = (Vol) * 0.85; $p.Play()
+    $p = $Players[$name]; $p.Close(); $p.Open([Uri](Music-Path $name)); $p.Volume = (Vol) * 0.85; $p.Play()
     $Au.Current = $p
 }
 $FadeTimer = New-Object Windows.Threading.DispatcherTimer

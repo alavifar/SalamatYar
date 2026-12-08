@@ -7,7 +7,7 @@ use std::fs::File;
 use std::io::BufReader;
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, RecvTimeoutError, Sender};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Fx {
@@ -33,22 +33,35 @@ pub struct Audio {
     tx: Sender<Cmd>,
 }
 
+fn new_sink(out: &mut Option<(OutputStream, OutputStreamHandle)>) -> Option<Sink> {
+    if let Some((_, handle)) = out {
+        if let Ok(sink) = Sink::try_new(handle) {
+            return Some(sink);
+        }
+        *out = OutputStream::try_default().ok();
+        return out.as_ref().and_then(|(_, handle)| Sink::try_new(handle).ok());
+    }
+    None
+}
+
 impl Audio {
     pub fn start() -> Audio {
         let (tx, rx) = channel::<Cmd>();
         std::thread::spawn(move || {
             // Without an output device the app still works, only silently.
-            let out: Option<(OutputStream, OutputStreamHandle)> = OutputStream::try_default().ok();
+            let mut out: Option<(OutputStream, OutputStreamHandle)> = None;
             let chimes = [synth::chime(0), synth::chime(1), synth::chime(2)];
             let mut calm: Option<Vec<f32>> = None;
             let mut active: Option<Vec<f32>> = None;
             let mut music: Option<Sink> = None;
             let mut fading: Option<Sink> = None;
-            let mut fx: Vec<Sink> = Vec::new();
+            let mut fx: Vec<(Sink, Instant)> = Vec::new();
             loop {
                 match rx.recv_timeout(Duration::from_millis(70)) {
                     Ok(cmd) => {
-                        let Some((_, handle)) = out.as_ref() else { continue };
+                        if matches!(&cmd, Cmd::Fx(..) | Cmd::Music { .. }) && out.is_none() {
+                            out = OutputStream::try_default().ok();
+                        }
                         match cmd {
                             Cmd::Fx(kind, vol) => {
                                 let data = match kind {
@@ -56,10 +69,10 @@ impl Audio {
                                     Fx::End => &chimes[1],
                                     Fx::Notify => &chimes[2],
                                 };
-                                if let Ok(s) = Sink::try_new(handle) {
+                                if let Some(s) = new_sink(&mut out) {
                                     s.set_volume(vol);
                                     s.append(SamplesBuffer::new(1, synth::SR, data.clone()));
-                                    fx.push(s);
+                                    fx.push((s, Instant::now()));
                                 }
                             }
                             Cmd::Music { slot, custom, vol } => {
@@ -69,7 +82,7 @@ impl Audio {
                                 if let Some(s) = music.take() {
                                     s.stop();
                                 }
-                                let Ok(s) = Sink::try_new(handle) else { continue };
+                                let Some(s) = new_sink(&mut out) else { continue };
                                 s.set_volume(vol);
                                 let mut done = false;
                                 // A custom file that cannot be played falls back to the built-in track.
@@ -116,7 +129,11 @@ impl Audio {
                         s.set_volume(v);
                     }
                 }
-                fx.retain(|s| !s.empty());
+                // A disconnected stream may stop consuming samples altogether.
+                fx.retain(|(sink, started)| !sink.empty() && started.elapsed() < Duration::from_secs(5));
+                if fx.is_empty() && music.is_none() && fading.is_none() {
+                    out = None;
+                }
             }
         });
         Audio { tx }

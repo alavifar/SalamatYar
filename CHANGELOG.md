@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5 and 2.0.2
+
+- Reopen the audio output for new reminders so an old connection does not silence later reminders.
+- Browser extension 1.0.0 brings eye, movement and water reminders to Chrome and Firefox.
+
 ## 1.4 and 2.0.1
 
 - Swedish added as the sixth language, in both editions.
