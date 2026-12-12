@@ -1,5 +1,11 @@
 # SalamatYar — free break reminder for Windows, macOS and Linux
 
+Free, open-source break timer for screen work: 20-20-20 eye breaks, stretch breaks and water reminders. No account required.
+
+**[Download for Windows 10/11 (ZIP)](https://github.com/alavifar/SalamatYar/releases/download/v1.5/SalamatYar.zip)** · [macOS and Linux previews](#download) · [Screenshots and downloads](https://alavifar.github.io/SalamatYar/) · [راهنمای فارسی](README.fa.md)
+
+**Start on Windows:** Extract the entire ZIP, then open `SalamatYar.exe`. No installer is needed for the stable Windows edition. The launcher is unsigned; review the [release and its SHA-256 digest](https://github.com/alavifar/SalamatYar/releases/tag/v1.5) before running it.
+
 ### Browser extension
 
 SalamatYar also runs in Chrome and Firefox, including on Linux. It sends eye, movement and water reminders while the browser is running. Download the ZIP for your browser and follow the [installation guide](extension/README.md).
